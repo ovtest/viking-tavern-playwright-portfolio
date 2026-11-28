@@ -12,6 +12,9 @@ tavern.
 - **The latest test run:** [the Playwright report](https://ovtest.github.io/viking-tavern-playwright-portfolio/), every
   test with its steps and timing. GitHub Actions runs the whole suite on every change and the `@smoke` checks every
   evening.
+- **The story in slides:** [The Mead Nobody Paid For](docs/the-mead-nobody-paid-for.pdf) (PDF, 20 slides): break one
+  line of code, catch it by hand and with the automatic tests, fix it, and the happy Viking sails off. Plus a bonus: a
+  Viking who leaves 8 silver short.
 
 ## What's inside
 The usual Playwright layout: tests in `tests/`, page objects in `pages/`, fixtures in `fixtures/`, helpers in `utils/`.

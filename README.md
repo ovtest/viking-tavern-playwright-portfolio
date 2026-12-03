@@ -9,8 +9,8 @@ tavern.
 
 - **The live tavern:** [http://fjords.oldbeaver.com:3102](http://fjords.oldbeaver.com:3102) (plain http; it runs on
   its owner's computer, so now and then it's asleep)
-- **The latest test run:** [the Playwright report](https://ovtest.github.io/viking-tavern-playwright-portfolio/), every
-  test with its steps and timing. GitHub Actions runs the whole suite on every change and the `@smoke` checks every
+- **The latest passing test run:** [the Playwright report](https://ovtest.github.io/viking-tavern-playwright-portfolio/),
+  every test with its steps and timing (the Viking's name is replaced with `test-user`). GitHub Actions runs the whole suite on every change and the `@smoke` checks every
   evening.
 - **The story in slides:** [The Mead Nobody Paid For](docs/the-mead-nobody-paid-for.pdf) (PDF, 20 slides): break one
   line of code, catch it by hand and with the automatic tests, fix it, and the happy Viking sails off. Plus a bonus: a

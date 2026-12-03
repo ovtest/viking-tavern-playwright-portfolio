@@ -6,8 +6,8 @@
 #
 # Needs one repository secret: VIKING_NAME, a Viking sworn in on the tavern by hand (Settings → Secrets and
 # variables → Actions). In a fork, add your own Viking's name the same way.
-# The report goes to GitHub Pages in this repository (Settings → Pages → Source: GitHub Actions); in a fork it is
-# kept as a downloadable artifact of the run instead.
+# The report is kept with every run (download). When every test passed, a cleaned copy (Viking name replaced)
+# also goes to GitHub Pages in this repository (Settings → Pages → Source: GitHub Actions); in a fork it's only kept.
 name: Tests against the live tavern
 
 on:
@@ -72,6 +72,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run the tests
+        id: tests
         run: |
           if [ "$SUITE" = "smoke" ]; then npx playwright test --grep @smoke; else npx playwright test; fi
 
@@ -83,10 +84,19 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
-      # Only in this repository, only from main, and only when the tests ran (a closed tavern leaves no report).
+      # The public web page: only in this repository, only from main, and only when every test passed on the first
+      # try. The Viking name is the whole login, so the script replaces it in the report and refuses any report with
+      # screenshots or traces. Otherwise the page keeps showing the last good run.
+      - name: Clean the report for the public page
+        id: clean
+        if: ${{ steps.tests.outcome == 'success' && github.repository == 'ovtest/viking-tavern-playwright-portfolio' && github.ref == 'refs/heads/main' }}
+        run: python3 scripts/prepare_public_report.py playwright-report
+        env:
+          SCRUB_SECRET: ${{ secrets.VIKING_NAME }}
+
       - name: Prepare the report for GitHub Pages
         id: pages
-        if: ${{ !cancelled() && github.repository == 'ovtest/viking-tavern-playwright-portfolio' && github.ref == 'refs/heads/main' && hashFiles('playwright-report/index.html') != '' }}
+        if: ${{ steps.clean.outputs.publish == 'true' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: playwright-report/

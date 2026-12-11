@@ -7,7 +7,7 @@
 //   PROD_VIKING_NAME  a Viking sworn in on the live tavern, when it isn't the same as VIKING_NAME
 import { spawnSync } from "node:child_process";
 
-const LIVE_TAVERN = "http://fjords.oldbeaver.com:3102";
+const LIVE_TAVERN = "https://fjords.oldbeaver.com";
 
 try {
   process.loadEnvFile(".env");

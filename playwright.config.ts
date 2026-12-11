@@ -8,7 +8,7 @@ try {
   // no .env file: use environment variables / defaults
 }
 
-const BASE_URL = process.env.BASE_URL ?? "https://fjords.oldbeaver.com/";
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:3100";
 
 export default defineConfig({
   // tests/ui: in the browser (using the API to prepare the night), tests/api: the JSON API only, tests/setup: runs

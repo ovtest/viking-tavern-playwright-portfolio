@@ -7,7 +7,7 @@ book a room in the Great Hall, moor your boat at the Drakkar Harbor, join a comp
 hear at Morning Check Out what happened during the night. Copy it, run it, add your own tests and try to break the
 tavern.
 
-- **The live tavern:** [http://fjords.oldbeaver.com:3102](http://fjords.oldbeaver.com:3102) (plain http; it runs on
+- **The live tavern:** [https://fjords.oldbeaver.com](https://fjords.oldbeaver.com) (it runs on
   its owner's computer, so now and then it's asleep)
 - **The latest passing test run:** [the Playwright report](https://ovtest.github.io/viking-tavern-playwright-portfolio/),
   every test with its steps and timing (the Viking's name is replaced with `test-user`). GitHub Actions runs the whole suite on every change and the `@smoke` checks every
@@ -64,13 +64,13 @@ amount. `api.beginSaga({ seed, places, rooms, harbor, tables, silver })` in `uti
 ## Set up
 Needs Node.js 20 or newer.
 
-1. **Swear the Oath once by hand** on the [live tavern](http://fjords.oldbeaver.com:3102) (Swear the Oath, top right)
+1. **Swear the Oath once by hand** on the [live tavern](https://fjords.oldbeaver.com) (Swear the Oath, top right)
    and pick a Viking name. Every tester needs their **own** Viking: the tests begin sagas, book rooms and refill the
    pouch, so two people sharing one would spoil each other's runs. The tests never swear the oath themselves: the
    tavern has room for 50 Vikings.
 2. Copy `.env.example` to `.env` and fill in the tavern's address and your Viking's name:
    ```
-   BASE_URL=http://fjords.oldbeaver.com:3102
+   BASE_URL=https://fjords.oldbeaver.com
    VIKING_NAME=YourName
    ```
 3. Install and run, the quick checks first:

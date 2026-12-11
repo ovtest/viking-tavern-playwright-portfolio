@@ -1,7 +1,7 @@
 // npm run test:prod                 the whole suite against the live tavern (prod)
 // npm run test:prod -- --grep @smoke  any Playwright options after --
 //
-// The live tavern is http://fjords.oldbeaver.com:3102. Settings in .env (all optional):
+// The live tavern is https://fjords.oldbeaver.com. Settings in .env (all optional):
 //   PROD_URL          another address for it, e.g. its home-network address when the public name doesn't work
 //                     from inside the same network
 //   PROD_VIKING_NAME  a Viking sworn in on the live tavern, when it isn't the same as VIKING_NAME

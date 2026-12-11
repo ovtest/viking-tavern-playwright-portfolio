@@ -24,7 +24,7 @@ on:
         default: smoke
       base_url:
         description: "The tavern's address"
-        default: "http://fjords.oldbeaver.com:3102"
+        default: "https://fjords.oldbeaver.com"
 
 # All runs use one Viking, so two runs at once would spoil each other's night: they wait in line.
 concurrency:

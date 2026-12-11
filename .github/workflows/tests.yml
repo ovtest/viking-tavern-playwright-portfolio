@@ -1,4 +1,4 @@
-# Runs the tests against the live tavern (http://fjords.oldbeaver.com:3102) and publishes the HTML report.
+# Runs the tests against the live tavern (https://fjords.oldbeaver.com) and publishes the HTML report.
 #
 #   - on every push to main: the whole suite
 #   - every evening: the quick @smoke checks (the tavern runs on Lady Owner's computer, so a run while it sleeps fails)
@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 30
     env:
       CI: "true"
-      BASE_URL: ${{ inputs.base_url || 'http://fjords.oldbeaver.com:3102' }}
+      BASE_URL: ${{ inputs.base_url || 'https://fjords.oldbeaver.com' }}
       VIKING_NAME: ${{ secrets.VIKING_NAME }}
       SUITE: ${{ inputs.suite || (github.event_name == 'schedule' && 'smoke') || 'all' }}
     steps:
